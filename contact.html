@@ -15,7 +15,6 @@
           <a href="/index.html#about" class="transition hover:text-white">Home</a>
           <a href="/contact.html" aria-current="page" class="underline underline-offset-4 decoration-2 transition hover:text-white">Contact</a>
           <a href="/realproject.html" class="transition hover:text-white">Projects</a>
-          
         </nav>
 
         <div class="md:hidden">
@@ -59,35 +58,35 @@
             alongside other people who care about making useful things.
           </p>
 
-          <form action="" class="w-full rounded-3xl border border-gray-800 bg-black/20 p-5 shadow-sm shadow-white/20 backdrop-blur-xl sm:p-7">
+          <form id="contactForm" class="w-full rounded-3xl border border-gray-800 bg-black/20 p-5 shadow-sm shadow-white/20 backdrop-blur-xl sm:p-7">
             <div class="space-y-5">
               <div>
-                <label for="inquire_name" class="mb-2 block font-semibold">Your Name</label>
+                <label for="name" class="mb-2 block font-semibold">Your Name</label>
                 <input
                   type="text"
                   name="name"
-                  id="inquire_name"
+                  id="name"
                   placeholder="What's your name?"
                   class="w-full rounded-xl border border-white/30 bg-black/30 px-4 py-3 text-base text-white placeholder:text-white/50 focus:border-white focus:outline-none"
                   required
                 />
               </div>
               <div>
-                <label for="emailaddress" class="mb-2 block font-semibold">Email Address</label>
+                <label for="email" class="mb-2 block font-semibold">Email Address</label>
                 <input
                   type="email"
                   name="email"
-                  id="emailaddress"
+                  id="email"
                   placeholder="hello@something.com"
                   class="w-full rounded-xl border border-white/30 bg-black/30 px-4 py-3 text-base text-white placeholder:text-white/50 focus:border-white focus:outline-none"
                   required
                 />
               </div>
               <div>
-                <label for="emailmessage" class="mb-2 block font-semibold">Message</label>
+                <label for="message" class="mb-2 block font-semibold">Message</label>
                 <textarea
                   name="message"
-                  id="emailmessage"
+                  id="message"
                   placeholder="What would you like to talk about?"
                   rows="4"
                   minlength="15"
@@ -103,6 +102,7 @@
               Send Message
             </button>
           </form>
+          <script src="contact.js"></script>
         </div>
       </section>
     </main>
