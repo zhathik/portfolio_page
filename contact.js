@@ -3,10 +3,14 @@ document.getElementById('contactForm').addEventListener('submit', (event) => {
 
   const form = event.currentTarget;
   const message = [
-    `*Name:*%20${encodeURIComponent(form.elements.name.value)}`,
-    `*Email:*%20${encodeURIComponent(form.elements.email.value)}`,
-    `*Message:*%20${encodeURIComponent(form.elements.message.value)}`
-  ].join('%0A');
+    `*Name:* ${form.elements.name.value}`,
+    `*Email:* ${form.elements.email.value}`,
+    `*Message:* ${form.elements.message.value}`
+  ].join('\n');
 
-  window.open(`https://wa.me/2348104178033?text=${message}`, '_blank');
+  window.open(
+    `https://wa.me/2348104178033?text=${encodeURIComponent(message)}`,
+    '_blank',
+    'noopener,noreferrer'
+  );
 });
