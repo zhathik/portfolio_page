@@ -1,16 +1,28 @@
-document.getElementById('contactForm').addEventListener('submit', (event) => {
-  event.preventDefault();
+document.addEventListener('DOMContentLoaded', async () => {
+  const form = document.getElementById('contactForm');
+  if (!form) return;
 
-  const form = event.currentTarget;
-  const message = [
-    `*Name:* ${form.elements.name.value}`,
-    `*Email:* ${form.elements.email.value}`,
-    `*Message:* ${form.elements.message.value}`
-  ].join('\n');
+  // get dev reach out number for whatsapp.
+  let whatsapp = '';
+  try {
+    const res = await fetch('config.json');
+    const config = await res.json();
+    whatsapp = config.whatsappNumber;
+  } catch (e) {
+    console.log('config.json no load, using default');
+    whatsapp = '2348104178033';
+  }
 
-  window.open(
-    `https://wa.me/2348104178033?text=${encodeURIComponent(message)}`,
-    '_blank',
-    'noopener,noreferrer'
-  );
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById('name').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    const text = `Message from your portfolio page. I am ${name}. ${message}`;
+    const url = `https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank');
+    form.reset();
+    alert("Continued on Whatsapp");
+  });
 });
